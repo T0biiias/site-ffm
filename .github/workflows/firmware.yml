@@ -44,8 +44,8 @@ jobs:
           HEAD_REF: ${{ github.head_ref }}
         run: |
           target_list=$(cat targets | jq -Rsc '.[:-1] | split("\n")')
-          # TEMP: build only rockchip-armv8 for the R2S power-off-delay test PR. Drop before merging.
-          if [ "$HEAD_REF" = "parker-2026.1-r2s-power-off-delay" ]; then
+          # TEMP: build only rockchip-armv8 for the R2S power-off-delay test PR (300 ms). Drop before merging.
+          if [ "$HEAD_REF" = "parker-2026.1-r2s-power-off-300ms" ]; then
             target_list='["rockchip-armv8"]'
           fi
           echo "target={\"target\": $(echo $target_list)}" >> $GITHUB_OUTPUT
