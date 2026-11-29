@@ -1,0 +1,69 @@
+From: T0biii <5702338+T0biii@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 16:01:26 +0100
+Subject: patches: openwrt: TEMP: writable MMC power-off delay in
+ debugfs
+
+Test-only patch for finding the shortest working SD card power-off delay
+on the NanoPi R2S. It must not be merged.
+
+Signed-off-by: T0biii <5702338+T0biii@users.noreply.github.com>
+---
+ ...hip-TEMP-mmc-debugfs-power-off-delay.patch | 49 +++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 patches/openwrt/0034-rockchip-TEMP-mmc-debugfs-power-off-delay.patch
+
+diff --git a/patches/openwrt/0034-rockchip-TEMP-mmc-debugfs-power-off-delay.patch b/patches/openwrt/0034-rockchip-TEMP-mmc-debugfs-power-off-delay.patch
+new file mode 100644
+index 0000000..52d705c
+--- /dev/null
++++ b/patches/openwrt/0034-rockchip-TEMP-mmc-debugfs-power-off-delay.patch
+@@ -0,0 +1,49 @@
++From 95163babd2c1db1f0860b6d0776ddb3a53dca8ae Mon Sep 17 00:00:00 2001
++From: T0biii <5702338+T0biii@users.noreply.github.com>
++Date: Sun, 29 Nov 2026 16:01:25 +0100
++Subject: [PATCH] rockchip: TEMP: make the MMC power-off delay writable in
++ debugfs
++
++Test-only patch. It makes /sys/kernel/debug/mmc0/power_off_delay_us
++writable so that the shortest working delay can be measured at run time.
++
++Signed-off-by: T0biii <5702338+T0biii@users.noreply.github.com>
++---
++ ...gfs-make-power_off_delay_us-writable.patch | 28 +++++++++++++++++++
++ 1 file changed, 28 insertions(+)
++ create mode 100644 target/linux/rockchip/patches-6.12/141-TEMP-mmc-debugfs-make-power_off_delay_us-writable.patch
++
++diff --git a/target/linux/rockchip/patches-6.12/141-TEMP-mmc-debugfs-make-power_off_delay_us-writable.patch b/target/linux/rockchip/patches-6.12/141-TEMP-mmc-debugfs-make-power_off_delay_us-writable.patch
++new file mode 100644
++index 0000000..bb59d60
++--- /dev/null
+++++ b/target/linux/rockchip/patches-6.12/141-TEMP-mmc-debugfs-make-power_off_delay_us-writable.patch
++@@ -0,0 +1,28 @@
+++From: T0biii <5702338+T0biii@users.noreply.github.com>
+++Date: Sun, 29 Nov 2026 12:00:00 +0100
+++Subject: mmc: debugfs: make power_off_delay_us writable (TEMP, for
+++ measuring)
+++
+++Expose host->ios.power_off_delay_us as a writable debugfs file so that
+++the delay after an MMC power-off can be changed at run time. It is only
+++meant to find the shortest working delay on the NanoPi R2S and is not
+++for merging.
+++
+++Signed-off-by: T0biii <5702338+T0biii@users.noreply.github.com>
+++---
+++ drivers/mmc/core/debugfs.c | 2 ++
+++ 1 file changed, 2 insertions(+)
+++
+++diff --git a/drivers/mmc/core/debugfs.c b/drivers/mmc/core/debugfs.c
+++index f10a4dc..08d25f0 100644
+++--- a/drivers/mmc/core/debugfs.c
++++++ b/drivers/mmc/core/debugfs.c
+++@@ -352,6 +352,8 @@ void mmc_add_host_debugfs(struct mmc_host *host)
+++ 	host->debugfs_root = root;
+++ 
+++ 	debugfs_create_file("ios", 0400, root, host, &mmc_ios_fops);
++++	debugfs_create_u32("power_off_delay_us", 0600, root,
++++			   &host->ios.power_off_delay_us);
+++ 	debugfs_create_file("caps", 0600, root, &host->caps, &mmc_caps_fops);
+++ 	debugfs_create_file("caps2", 0600, root, &host->caps2,
+++ 			    &mmc_caps2_fops);
