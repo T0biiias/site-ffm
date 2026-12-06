@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: T0biii <5702338+T0biii@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 15:13:51 +0100
+Subject: [PATCH] rockchip-armv8: enable ECDSA (nistp256) keys in dropbear
+
+OpenWrt builds dropbear without ECDSA support. Gluon only turns on
+Ed25519, so a key of type ecdsa-sha2-nistp256 in authorized_keys is
+not accepted.
+
+This turns on DROPBEAR_ECDSA with the 256-bit curve for the
+rockchip-armv8 target. The dropbear package is built once per target,
+so this applies to all its devices (NanoPi R2S, R3S, R4S).
+---
+ targets/rockchip-armv8 | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/targets/rockchip-armv8 b/targets/rockchip-armv8
+index 9cc8a22..442634e 100644
+--- a/targets/rockchip-armv8
++++ b/targets/rockchip-armv8
+@@ -6,3 +6,7 @@ defaults {
+ device('friendlyelec-nanopi-r2s', 'friendlyarm_nanopi-r2s')
+ device('friendlyelec-nanopi-r3s', 'friendlyarm_nanopi-r3s')
+ device('friendlyelec-nanopi-r4s', 'friendlyarm_nanopi-r4s') -- 4GB LPDDR4
++
++-- TEMP: accept ecdsa-sha2-nistp256 keys in dropbear (OpenWrt leaves it off)
++config('DROPBEAR_ECDSA', true)
++config('DROPBEAR_ECC_256', true)
+-- 
+2.43.0
+
