@@ -1,28 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: T0biii <5702338+T0biii@users.noreply.github.com>
-Date: Sat, 28 Nov 2026 14:51:35 +0100
-Subject: patches: openwrt: backport mmc power-off-delay-us support
+Date: Mon, 30 Nov 2026 20:01:00 +0100
+Subject: [PATCH 1/2] patches: openwrt: backport mmc power-off-delay-us support
 
 Backport the upstream Linux commit 3c6f98b6e64e ("mmc: core: Add
 power-off-delay-us support", in Linux 7.4) to the OpenWrt kernel 6.12.
 The commit makes the delay after an MMC power-off configurable per host
 from the device tree. The default stays at 1 ms. The next patch sets
-it for the NanoPi R2S.
+it for the RK3328 SoC.
 
 Signed-off-by: T0biii <5702338+T0biii@users.noreply.github.com>
 ---
- ...-core-add-power-off-delay-us-support.patch | 108 ++++++++++++++++++
- 1 file changed, 108 insertions(+)
+ ...-core-add-power-off-delay-us-support.patch | 111 ++++++++++++++++++
+ 1 file changed, 111 insertions(+)
  create mode 100644 patches/openwrt/0032-kernel-backport-mmc-core-add-power-off-delay-us-support.patch
 
 diff --git a/patches/openwrt/0032-kernel-backport-mmc-core-add-power-off-delay-us-support.patch b/patches/openwrt/0032-kernel-backport-mmc-core-add-power-off-delay-us-support.patch
 new file mode 100644
-index 0000000..9783952
+index 0000000..7d2430c
 --- /dev/null
 +++ b/patches/openwrt/0032-kernel-backport-mmc-core-add-power-off-delay-us-support.patch
-@@ -0,0 +1,108 @@
-+From 429655516808b33bd96a5b2d1e5a266b1874c159 Mon Sep 17 00:00:00 2001
+@@ -0,0 +1,111 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 +From: T0biii <5702338+T0biii@users.noreply.github.com>
-+Date: Sat, 28 Nov 2026 14:51:34 +0100
++Date: Mon, 30 Nov 2026 20:00:00 +0100
 +Subject: [PATCH 1/2] kernel: backport mmc: core: Add power-off-delay-us
 + support
 +
@@ -128,3 +129,9 @@ index 0000000..9783952
 ++ 
 ++ /* vdd stores the bit number of the selected voltage range from below. */
 ++ 
++-- 
++2.50.1.windows.1
++
+-- 
+2.50.1.windows.1
+
